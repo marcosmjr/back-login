@@ -2,9 +2,9 @@ import { MongoClient } from 'mongodb';
 
 export const conectarBanco = async () => {
     // Configuração do MongoDB
-    const url = 'mongodb://127.0.0.1:27017';
+    const url = process.env.URL || 'mongodb://127.0.0.1:27017';
     const client = new MongoClient(url);
-    const dbName = 'meuBancosDeDados';
+    const dbName = 'SenaiBackend';
     let collection;
 
     // Conecta ao banco de dados uma única vez ao iniciar o servidor
